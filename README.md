@@ -9,8 +9,9 @@ The plan uses one Python virtual environment at the repository root. Labs and pr
 1. Read [the complete roadmap](learning-plan/README.md) and choose a pace.
 2. Follow [the setup guide](learning-plan/setup.md) to create the single `.venv`.
 3. Use [the progress tracker](progress.html) as an independent checklist. It stores progress in this browser only; it does not depend on Python or any server.
-4. Browse the [AI & GenAI HTML field guide](learning-plan/terminology.html) for technical terms, examples, engineering use cases, and STAR interview practice.
-5. Start with [Python refresher labs](labs/01-python-refresher/README.md), then follow the roadmap in order.
+4. Follow the [visual learning mind map](learning-plan/mind-map.html) to see what to learn next and how the topics connect.
+5. Browse the [AI & GenAI HTML field guide](learning-plan/terminology.html) for technical terms, examples, engineering use cases, and STAR interview practice.
+6. Start with [Python refresher labs](labs/01-python-refresher/README.md), then follow the roadmap in order.
 
 ## Learning map
 
@@ -34,6 +35,7 @@ dream_big/
 ├── progress.html
 ├── learning-plan/
 │   ├── README.md
+│   ├── mind-map.html
 │   ├── setup.md
 │   ├── terminology.md
 │   ├── terminology.html

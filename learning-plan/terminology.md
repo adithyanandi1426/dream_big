@@ -2,7 +2,7 @@
 
 A working glossary with the engineering meaning, why it matters, and the common mistake to avoid.
 
-For a visual, searchable guide with examples, engineering use cases, and STAR interview practice, open the [AI & GenAI HTML field guide](terminology.html).
+For a visual, searchable guide with examples, engineering use cases, and STAR interview practice, open the [AI & GenAI HTML field guide](terminology.html). To see the recommended sequence and what to learn next, open the [visual learning mind map](mind-map.html).
 
 ## Python and service foundations
 

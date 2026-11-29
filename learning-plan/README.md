@@ -145,6 +145,7 @@ For a typical week: 20% reading, 60% coding/testing, 10% measurement, 10% writte
 - [Environment setup](setup.md)
 - [Terminology reference](terminology.md)
 - [Interactive AI & GenAI HTML field guide](terminology.html)
+- [Visual learning mind map](mind-map.html)
 - [Curated official resources](resources.md)
 - [Labs](../labs/)
 - [Projects](../projects/)
