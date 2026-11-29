@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Python, GenAI &amp; Kafka — Learning Progress</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b4d;
+      --muted: #52657a;
+      --line: #d7e0e8;
+      --paper: #ffffff;
+      --wash: #f3f7fa;
+      --brand: #126e82;
+      --brand-dark: #0c5263;
+      --mint: #dff4eb;
+      --gold: #f3c969;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--wash); line-height: 1.55; }
+    header { background: #102a43; color: #fff; padding: 2rem 1.25rem 1.6rem; }
+    .wrap { width: min(1050px, calc(100% - 2rem)); margin: 0 auto; }
+    .eyebrow { color: #9bd6d1; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: .35rem 0 .45rem; font-size: clamp(1.7rem, 5vw, 2.7rem); line-height: 1.15; }
+    header p { max-width: 720px; margin: 0; color: #d7e5ef; }
+    main { padding: 1.5rem 0 3rem; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem; margin-bottom: 1rem; box-shadow: 0 5px 18px #102a4309; }
+    .topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    h2 { font-size: 1.18rem; margin: 0 0 .7rem; }
+    .topline h2 { margin: 0; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .pace-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    button, select { font: inherit; }
+    button { border: 1px solid #b8c8d5; border-radius: 8px; background: #fff; color: var(--ink); padding: .55rem .8rem; cursor: pointer; }
+    button:hover { border-color: var(--brand); }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #58b4c5; outline-offset: 2px; }
+    .pace-button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .progress-track { height: 12px; background: #e8eef3; border-radius: 99px; overflow: hidden; margin: .9rem 0 .35rem; }
+    .progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, var(--brand), #39a98a); transition: width .2s ease; }
+    .stats { font-weight: 700; color: var(--brand-dark); }
+    .phase-list { display: grid; gap: .65rem; }
+    .phase { border: 1px solid var(--line); border-radius: 10px; padding: .85rem; display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; }
+    .phase input { width: 1.15rem; height: 1.15rem; accent-color: var(--brand); margin: .2rem 0 0; }
+    .phase label { cursor: pointer; font-weight: 700; }
+    .phase p { margin: .22rem 0 0; color: var(--muted); font-size: .9rem; }
+    .phase-time { display: inline-block; margin-left: .35rem; color: var(--brand-dark); font-size: .83rem; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .primary { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .notice { border-left: 4px solid var(--gold); padding: .65rem .8rem; background: #fff9e8; border-radius: 4px; color: #51451f; font-size: .9rem; }
+    footer { color: var(--muted); font-size: .85rem; padding: 0 0 2rem; }
+    @media (min-width: 720px) {
+      .phase-list { grid-template-columns: 1fr 1fr; }
+      .panel { padding: 1.35rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      header { background: #fff; color: var(--ink); padding-left: 0; }
+      header p, .eyebrow { color: var(--muted); }
+      .actions, .pace-options, .notice { display: none; }
+      .panel { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Personal learning dashboard</div>
+      <h1>Python, GenAI &amp; Kafka</h1>
+      <p>A simple, independent checklist for the learning roadmap. Pick a pace, mark completed blocks, and keep the deeper curriculum in the linked guides.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="plan-heading">
+      <div class="topline">
+        <h2 id="plan-heading">Choose your timeline</h2>
+        <a href="learning-plan/README.md">Open the detailed roadmap</a>
+      </div>
+      <p class="muted">All paces cover the same outcomes; shift dates as needed. Progress is saved only in this browser.</p>
+      <div class="pace-options" role="group" aria-label="Learning pace">
+        <button class="pace-button" type="button" data-pace="aggressive" aria-pressed="false">Aggressive · 16 weeks</button>
+        <button class="pace-button" type="button" data-pace="medium" aria-pressed="true">Medium · 24 weeks</button>
+        <button class="pace-button" type="button" data-pace="steady" aria-pressed="false">Steady · 36 weeks</button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Learning plan completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="topline">
+        <span class="stats" id="progress-count" aria-live="polite">0 of 9 learning blocks complete · 0%</span>
+        <span class="muted" id="pace-summary">Medium pace: about 12–16 focused hours per week</span>
+      </div>
+      <p class="muted" id="storage-message" role="status">Progress is stored in this browser.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="actions-heading">
+      <div class="topline">
+        <h2 id="actions-heading">Roadmap action items</h2>
+        <div class="actions">
+          <button type="button" id="print-button">Print / save PDF</button>
+          <button type="button" id="reset-button">Clear progress</button>
+        </div>
+      </div>
+      <p class="muted">Check off a block when its exit evidence is met, not just when the reading is finished.</p>
+      <p><a href="learning-plan/terminology.html">Open the AI &amp; GenAI terminology field guide</a></p>
+      <div class="phase-list" id="phase-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="next-heading">
+      <h2 id="next-heading">Keep the work practical</h2>
+      <ul>
+        <li>Use the single repository-root <code>.venv</code> for every lab and project.</li>
+        <li>Use synthetic data only; never put confidential or real payment/customer data in prompts, tests, logs, or traces.</li>
+        <li>Measure retrieval and answer quality; a fluent demo alone does not prove a good RAG system.</li>
+        <li>Start the next block from its lab guide and record one result, one failure, and one question.</li>
+      </ul>
+      <p class="notice">This page is a standalone checklist, not a learning platform. Its progress is stored in this browser's local storage; it does not sync across browsers or devices and can be cleared with the button above.</p>
+    </section>
+  </main>
+  <footer class="wrap">A local, dependency-free progress view. No account, server, or external script required.</footer>
+  <script>
+    (function () {
+      "use strict";
+      var storageKey = "dream-big-learning-progress-v1";
+      var phases = [
+        { id: "orientation", title: "0. Orientation and setup", lab: null, description: "Create the single root environment, verify the interpreter, run the diagnostic, and keep credentials out of Git.", times: { aggressive: "Week 1", medium: "Weeks 1–2", steady: "Weeks 1–2" } },
+        { id: "python", title: "1. Python refresher", lab: "labs/01-python-refresher/README.md", description: "Refresh typing, iterators, async I/O, testing, validation, and practical service patterns.", times: { aggressive: "Weeks 1–2", medium: "Weeks 3–5", steady: "Weeks 3–7" } },
+        { id: "llm", title: "2. LLM foundations and APIs", lab: "labs/02-llm-foundations/README.md", description: "Understand tokens, inference, prompt boundaries, structured output, tool calling, and failure behavior.", times: { aggressive: "Weeks 3–4", medium: "Weeks 6–8", steady: "Weeks 8–12" } },
+        { id: "langchain", title: "3. LangChain", lab: "labs/03-langchain/README.md", description: "Compose model workflows and constrained tools with deterministic tests.", times: { aggressive: "Week 5", medium: "Weeks 9–10", steady: "Weeks 13–15" } },
+        { id: "rag", title: "4. RAG, embeddings, and data stores", lab: "labs/04-rag-and-data-stores/README.md", description: "Build ingestion, chunking, embeddings, vector/hybrid retrieval, filters, citations, and evaluation.", times: { aggressive: "Weeks 6–8", medium: "Weeks 11–14", steady: "Weeks 16–21" } },
+        { id: "langgraph", title: "5. LangGraph workflows", lab: "labs/05-langgraph/README.md", description: "Build bounded stateful graphs with routing, checkpointing, failure paths, and human approval.", times: { aggressive: "Weeks 9–10", medium: "Weeks 15–17", steady: "Weeks 22–26" } },
+        { id: "observability", title: "6. Evaluation and observability", lab: "labs/06-evaluation-and-observability/README.md", description: "Track quality separately from latency, errors, usage, privacy, and operational signals.", times: { aggressive: "Weeks 11–12", medium: "Weeks 18–20", steady: "Weeks 27–30" } },
+        { id: "kafka", title: "7. Kafka and event streaming", lab: "labs/07-kafka/README.md", description: "Practice keys, partitions, offsets, consumer groups, idempotency, replay, schemas, and lag.", times: { aggressive: "Weeks 13–14", medium: "Weeks 21–22", steady: "Weeks 31–33" } },
+        { id: "capstone", title: "8. Integrated capstone", lab: "projects/03-capstone-payment-operations-assistant/README.md", description: "Demonstrate synthetic-data RAG, LangGraph, Kafka, tests, trace/metrics, and documented limits.", times: { aggressive: "Weeks 15–16", medium: "Weeks 23–24", steady: "Weeks 34–36" } }
+      ];
+      var paceInfo = {
+        aggressive: { label: "Aggressive", hours: "about 25–30 focused hours per week" },
+        medium: { label: "Medium", hours: "about 12–16 focused hours per week" },
+        steady: { label: "Steady", hours: "about 7–9 focused hours per week" }
+      };
+      var state = { pace: "medium", done: {} };
+
+      function loadState() {
+        try {
+          var saved = window.localStorage.getItem(storageKey);
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === "object") {
+              if (paceInfo[parsed.pace]) state.pace = parsed.pace;
+              if (parsed.done && typeof parsed.done === "object") state.done = parsed.done;
+            }
+          }
+        } catch (error) {
+          state = { pace: "medium", done: {} };
+          document.getElementById("storage-message").textContent = "Browser storage is unavailable; progress will not persist after this page closes.";
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch (error) {
+          document.getElementById("storage-message").textContent = "Could not save progress in browser storage; check browser privacy/storage settings.";
+        }
+      }
+
+      function render() {
+        var list = document.getElementById("phase-list");
+        list.textContent = "";
+        var completed = 0;
+        phases.forEach(function (phase) {
+          var isDone = state.done[phase.id] === true;
+          if (isDone) completed += 1;
+          var item = document.createElement("div");
+          item.className = "phase";
+          var checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.id = "phase-" + phase.id;
+          checkbox.checked = isDone;
+          checkbox.setAttribute("aria-label", "Mark " + phase.title + " complete");
+          checkbox.addEventListener("change", function () {
+            state.done[phase.id] = checkbox.checked;
+            saveState();
+            render();
+          });
+          var content = document.createElement("div");
+          var label = document.createElement("label");
+          label.htmlFor = checkbox.id;
+          label.appendChild(document.createTextNode(phase.title));
+          var time = document.createElement("span");
+          time.className = "phase-time";
+          time.textContent = state.pace === "aggressive" ? phase.times.aggressive : state.pace === "steady" ? phase.times.steady : phase.times.medium;
+          label.appendChild(time);
+          var detail = document.createElement("p");
+          detail.textContent = phase.description + " ";
+          if (phase.lab) {
+            var link = document.createElement("a");
+            link.href = phase.lab;
+            link.textContent = "Open guide";
+            detail.appendChild(link);
+          } else {
+            var link = document.createElement("a");
+            link.href = "learning-plan/setup.md";
+            link.textContent = "Open setup guide";
+            detail.appendChild(link);
+          }
+          content.appendChild(label);
+          content.appendChild(detail);
+          item.appendChild(checkbox);
+          item.appendChild(content);
+          list.appendChild(item);
+        });
+        var percent = Math.round((completed / phases.length) * 100);
+        document.querySelector(".progress-fill").style.width = percent + "%";
+        var bar = document.querySelector('[role="progressbar"]');
+        bar.setAttribute("aria-valuenow", String(percent));
+        document.getElementById("progress-count").textContent = completed + " of " + phases.length + " learning blocks complete · " + percent + "%";
+        document.getElementById("pace-summary").textContent = paceInfo[state.pace].label + " pace: " + paceInfo[state.pace].hours;
+        document.querySelectorAll(".pace-button").forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-pace") === state.pace));
+        });
+      }
+
+      loadState();
+      document.querySelectorAll(".pace-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          state.pace = button.getAttribute("data-pace");
+          saveState();
+          render();
+        });
+      });
+      document.getElementById("reset-button").addEventListener("click", function () {
+        state.done = {};
+        saveState();
+        render();
+      });
+      document.getElementById("print-button").addEventListener("click", function () {
+        window.print();
+      });
+      render();
+    }());
+  </script>
+</body>
+</html>
