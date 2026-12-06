@@ -51,7 +51,8 @@ dream_big/
 └── projects/
     ├── 01-rag-knowledge-assistant/
     ├── 02-kafka-event-pipeline/
-    └── 03-capstone-payment-operations-assistant/
+    ├── 03-capstone-payment-operations-assistant/
+    └── 04-startup-work-farm-to-home-marketplace/
 ```
 
 Each lab and project guide defines its own objective, build sequence, completion checks, and extension work. The root `requirements.txt` is the only Python dependency manifest; do not create or activate nested environments.
